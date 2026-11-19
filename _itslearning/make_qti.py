@@ -4,6 +4,7 @@ import re, html, zipfile, sys, os
 src = open(sys.argv[1] if len(sys.argv) > 1 else 'final-quiz.qmd').read()
 def fmt(t):
     t = t.replace('\\\\$','$').replace('\\"','"')
+    t = re.sub(r'\\u([0-9a-fA-F]{4})', lambda m: chr(int(m.group(1), 16)), t)
     parts = t.split('`')
     out = []
     for i,p in enumerate(parts):
@@ -21,7 +22,8 @@ for (n,q,opts),(wn,w) in zip(blocks,why):
         assert m, line
         cid = f'C{k+1}'
         if m.group(1): correct = cid
-        choices.append((cid, fmt(m.group(2))))
+        # itslearning drops text between <code> spans in answer options, so options are plain text
+        choices.append((cid, fmt(m.group(2).replace('`', ''))))
     assert correct
     items.append((int(n), fmt(q), choices, correct, fmt(w)))
 def item_xml(n,q,choices,correct,why,feedback=True):
