@@ -38,13 +38,13 @@ The `~` (tilde) means "explained by": height explained by sex. The thick line is
 ## Two numbers: scatter plot
 
 ```{r}
-plot(Height ~ HandLength, data = morph,
+plot(morph$HandLength, morph$Height,
      xlab = "Hand length (cm)", ylab = "Height (cm)")
 ```
 
 Each point is one person. Look at the direction and strength of the pattern, and for points far from the rest.
 
-The same `y ~ x` formula appears again in the next two chapters. Learn it once and it carries through.
+Give the x-axis variable first, then the y-axis variable: here hand length goes along the bottom and height up the side.
 
 ## Save a plot
 
@@ -82,7 +82,7 @@ cat(webexercises::longmcq(c(
 )))
 ```
 
-**3.** In plot(Height ~ HandLength), where does hand length go?
+**3.** In `plot(morph$HandLength, morph$Height)`, where does hand length go?
 
 ```{r}
 #| echo: false
@@ -115,7 +115,7 @@ cat(webexercises::longmcq(c(
 
 1. The box holds the middle half of the data, and the thick line is the median.
 2. The formula y ~ x reads "y explained by x". It is used again in t.test() and lm().
-3. In y ~ x, the variable after the ~ goes on the x-axis.
+3. In plot(x, y), the first variable goes on the x-axis and the second on the y-axis.
 4. A plot shows the shape of the data, odd values and the rough size of an effect before any test.
 :::
 
@@ -123,7 +123,7 @@ cat(webexercises::longmcq(c(
 
 - `hist()`: histogram of one number.
 - `boxplot(y ~ group)`: a number by group.
-- `plot(y ~ x)`: scatter plot of two numbers.
+- `plot(x, y)`: scatter plot of two numbers.
 - `xlab`, `ylab`, `main`: axis labels and title.
 
 ## Your turn
@@ -135,7 +135,7 @@ Using `chirps.csv`, make a scatter plot of temperature against chirps per second
 
 ```r
 crickets <- read.csv("data/chirps.csv")
-plot(temperature ~ chirps, data = crickets,
+plot(crickets$chirps, crickets$temperature,
      xlab = "Chirps per second", ylab = "Temperature (°F)")
 ```
 

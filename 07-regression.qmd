@@ -22,13 +22,13 @@ morph$HandLength <- morph$HandLength / 10
 How does height change with hand length?
 
 ```{r}
-plot(Height ~ HandLength, data = morph,
+plot(morph$HandLength, morph$Height,
      xlab = "Hand length (cm)", ylab = "Height (cm)")
 ```
 
 ## Fit the line
 
-`lm()` stands for linear model. The formula is the same as in the plot.
+`lm()` stands for linear model. The formula `Height ~ HandLength` reads "height explained by hand length": the response comes first, before the `~`.
 
 ```{r}
 mod <- lm(Height ~ HandLength, data = morph)
@@ -60,7 +60,7 @@ Predict the height of someone with a 20 cm hand:
 ## Draw the line
 
 ```{r}
-plot(Height ~ HandLength, data = morph,
+plot(morph$HandLength, morph$Height,
      xlab = "Hand length (cm)", ylab = "Height (cm)")
 abline(mod)
 ```
@@ -161,7 +161,7 @@ crickets <- read.csv("data/chirps.csv")
 mod <- lm(temperature ~ chirps, data = crickets)
 coef(mod)
 22.8 + 3.41 * 16
-plot(temperature ~ chirps, data = crickets,
+plot(crickets$chirps, crickets$temperature,
      xlab = "Chirps per second", ylab = "Temperature (°F)")
 abline(mod)
 ```

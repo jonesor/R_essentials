@@ -6,13 +6,13 @@
 
 ## 0:20 Import and plot (45 s)
 
-- **Type:** the import lines, then the scatter plot of `Height ~ HandLength`.
+- **Type:** the import lines, then the scatter plot, `plot(morph$HandLength, morph$Height, ...)`.
 - **Say:** the variable doing the explaining goes on the x-axis.
 
 ## 1:05 Fit the line (1 min)
 
 - **Type:** `mod <- lm(Height ~ HandLength, data = morph)`, `coef(mod)`.
-- **Say:** `lm` stands for linear model; the formula is the same as in the plot.
+- **Say:** `lm` stands for linear model; read `Height ~ HandLength` as "height explained by hand length", with the response first.
 - **Show:** write the line out: Height = 45.1 + 6.13 × Hand length.
 
 ## 2:05 The slope and the intercept (1.5 min)

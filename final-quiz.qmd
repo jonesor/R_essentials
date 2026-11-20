@@ -24,7 +24,7 @@ cat(webexercises::longmcq(c(
 #| results: asis
 cat(webexercises::longmcq(c(
   "`hist(morph$Height)`",
-  "`plot(Height ~ HandLength, data = morph)`",
+  "`plot(morph$HandLength, morph$Height)`",
   answer = "`boxplot(Height ~ Sex, data = morph)`",
   "A plot is not needed before a t-test"
 )))

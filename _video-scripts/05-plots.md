@@ -22,9 +22,9 @@
 
 ## 3:25 Scatter plot (1.25 min)
 
-- **Type:** `plot(Height ~ HandLength, data = morph, xlab = "Hand length (cm)", ylab = "Height (cm)")`.
+- **Type:** `plot(morph$HandLength, morph$Height, xlab = "Hand length (cm)", ylab = "Height (cm)")`.
 - **Say:** each point is one person. Look at the direction, the strength, and any points far from the rest.
-- **Script:** "The same `y ~ x` formula appears again in the next two chapters. Learn it once and it carries through."
+- **Script:** "Give the x-axis variable first, then the y-axis variable."
 
 ## 4:40 Save a plot (45 s)
 
