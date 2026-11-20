@@ -46,6 +46,19 @@ Each point is one person. Look at the direction and strength of the pattern, and
 
 Give the x-axis variable first, then the y-axis variable: here hand length goes along the bottom and height up the side.
 
+::: {.callout-note}
+## Two ways to write the same plot
+
+These two lines draw the same scatter plot (only the default axis labels differ):
+
+```r
+plot(morph$HandLength, morph$Height)     # x first, then y
+plot(Height ~ HandLength, data = morph)  # y ~ x: "height explained by hand length"
+```
+
+This book uses the first. You will often see the second online, and the `~` formula is the one used in `boxplot()` above and in `t.test()` and `lm()` later on. Note that the order is reversed: in a formula, y comes first.
+:::
+
 ## Save a plot
 
 In the Plots pane: Export > Save as Image.
